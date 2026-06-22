@@ -128,25 +128,25 @@ const PE_MODULES = [
         how:"手臂完全內轉（大拇指朝下），醫師被動將手臂向前上方高舉到底。",
         pos:"誘發病患熟悉的肩痛。",
         acc:"敏感度 59-72%、特異度 60%。單一測試價值偏弱。",
-        img:"neer.png" },
+        img:"neer.png", yt:"bXA8cblZUok" },
       { name:"Hawkins-Kennedy Test", target:"External / subacromial（喙肩弓下）",
         how:"坐姿，手臂前舉 90°、輕放在醫師手臂上，醫師施加被動內轉 (IR)。",
         pos:"誘發疼痛。Internal impingement 時此測試為陰性。",
         acc:"敏感度 72-80%、特異度 56-66%。敏感度高，好的篩檢工具。",
-        img:"hawkins.png" },
+        img:"hawkins.png", yt:"6GkKB2oXi3o" },
       { name:"Empty Can (Jobe)", target:"棘上肌 (Supraspinatus)",
         how:"肩胛平面外展 90°、極度內轉（大拇指朝下），抗阻力下壓。",
         pos:"無力 (Weakness) 或疼痛。單純痛不一定準，出現「無力」才是撕裂強烈指標。",
         acc:"敏感度 44-74%、特異度 30-90%（診斷全層撕裂時特異度較高）。",
-        img:"emptycan.png" },
+        img:"emptycan.png", yt:"5BjDQ-jcBek" },
       { name:"Internal Impingement Test", target:"Internal（後上關節唇/關節面）",
         how:"仰躺，肩外展 90° + 極度外轉 (Lay-back)，模擬投擲晚期準備。",
         pos:"誘發後側/後上方深處疼痛。（若是脫臼恐懼感 → 前向不穩定，需區分）",
-        img:"internal_imp1.png", img2:"internal_imp2.png" },
+        img:"internal_imp2.png", yt:"oMxUGcHpg-Q" },
       { name:"Subcoracoid Impingement Test", target:"Subcoracoid（喙突與小結節間）",
         how:"穩定肩胛，手臂 Flexion 120-130° + 跨胸內收 + 內轉 (IR)。",
         pos:"誘發前側疼痛 → 肩胛下肌腱在喙突下方被磨損。",
-        img:"subcoracoid.png" }
+        img:"subcoracoid.png", yt:"jk1k2X8-y-Q" }
     ]
   },
   {
@@ -156,31 +156,33 @@ const PE_MODULES = [
     tests:[
       { name:"Active Painful Arc (主動疼痛弧)", target:"棘上肌",
         how:"病患在肩胛平面主動外展。",
-        pos:"外展 60°–120° 之間痛、過此角度減輕（與 Neer 被動測試不同）。" },
+        pos:"外展 60°–120° 之間痛、過此角度減輕（與 Neer 被動測試不同）。",
+        yt:"engHP9OA92U" },
       { name:"Drop Arm Test", target:"棘上肌 (±棘下肌)",
         how:"被動外展到 180°，請病患自己慢慢放下。",
         pos:"約 90° 突然不受控掉落 → 大型全層撕裂。特異度高。",
         acc:"Sens 10-73% / Spec 77-98%（Miller 2008：73%/77%）。陽性較有幫助，陰性不能排除。",
-        img:"droparm.png" },
+        img:"droparm.png", yt:"JXgRBeqToik" },
       { name:"ER Lag Sign / Drop Sign", target:"棘下肌 (Infraspinatus)",
         how:"手肘 90°、貼軀幹或外展 90°，醫師帶到極限外轉、退回 5° 後放手。",
         pos:"無法維持、手往內回彈 (Lag > 5°) → 棘下肌全層撕裂特異度高 (98%)。",
         acc:"Sens 46-98% / Spec 72-98%（Castoldi 2009：56%/98%）。特異度高，陽性很支持全層撕裂。",
-        img:"erlag_neg.png", img2:"erlag_pos.png", imgCap:"左：陰性（不回彈）　右：陽性（回彈）" },
+        img:"erlag_neg.png", img2:"erlag_pos.png", imgCap:"左：陰性（不回彈）　右：陽性（回彈）", yt:"JPsLBYjldGI" },
       { name:"Hornblower's Sign (吹角徵象)", target:"小圓肌 (Teres minor)",
         how:"外展 90° 抗阻外轉；或請病患手摸嘴巴。",
         pos:"無法外轉、手摸嘴巴須把手肘高高抬起代償（像吹號角）→ 小圓肌脂肪退化。",
         acc:"Walch 1989：Sens 100% / Spec 93%（小圓肌不可修復脂肪退化）。",
-        img:"hornblower.png" },
+        img:"hornblower.png", yt:"am5XZ1VnoLc" },
       { name:"Lift-off Test (托背)", target:"肩胛下肌 (Subscapularis)",
         how:"手背放腰椎後方，主動將手背向後推離背部。",
         pos:"無法推離背部。（需足夠內轉 ROM 才能做）",
-        acc:"Sens 17-100% / Spec 60-98%。" },
+        acc:"Sens 17-100% / Spec 60-98%。",
+        img:"liftoff.png", yt:"AgkTH52_PBI" },
       { name:"Belly Press Test (壓腹)", target:"肩胛下肌 (Subscapularis)",
         how:"手掌平貼腹部用力下壓。",
         pos:"手肘向後掉落 (Drop back) 無法維持在身體前方。適合 ROM 受限者。",
         acc:"Sens 40-43% / Spec 93-98%。高特異，比 Lift-off 更適合 ROM 受限者。",
-        img:"bellypress.png" }
+        img:"bellypress.png", yt:"RDfStbLsj6Q" }
     ]
   },
   {
@@ -211,7 +213,7 @@ const PE_MODULES = [
       { name:"O'Brien's Test (主動壓迫)", target:"SLAP vs. AC joint",
         how:"手臂前舉 90° + 內收 10°。①大拇指朝下抗阻上抬 → ②掌心朝上再抗阻上抬。",
         pos:"SLAP：深處痛/喀啦聲在①（thumb down）出現、在②（palm up）消失或大幅減輕。AC joint：痛固定在肩頂、兩個姿勢都痛，②時稍減。",
-        yt:"qkDvVBi0gg8" }
+        img:"obrien.png", yt:"qkDvVBi0gg8" }
     ]
   }
 ];
