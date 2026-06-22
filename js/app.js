@@ -202,13 +202,22 @@ function renderDiseases(){
     const modchips = (d.modules||[]).map(id=>{
       const m=PE_MODULES.find(x=>x.id===id); return m?`<button class="modchip" data-pe="${id}">→ ${esc(m.title.replace(/^模組[一二三四五]：/,''))}</button>`:'';
     }).join('');
+    const table = d.table ? `<div class="dsec"><table class="ctable" style="font-size:.84rem">
+        <thead><tr>${d.table.cols.map(c=>`<th>${esc(c)}</th>`).join('')}</tr></thead>
+        <tbody>${d.table.rows.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>` : '';
+    const imgs = (d.imgs&&d.imgs.length) ? `<div class="dsec"><h4>圖片</h4><div class="imgs">${
+      d.imgs.map(im=>`<figure><img src="assets/${im.src}" alt="${esc(im.cap||d.name)}" loading="lazy">${im.cap?`<figcaption>${esc(im.cap)}</figcaption>`:''}</figure>`).join('')
+    }</div></div>` : '';
     return `<div class="panel dcard" id="d-${d.id}">
       <h2>${esc(d.name)} <span class="aka">${esc(d.aka)}</span></h2>
+      ${d.intro?`<p class="muted" style="margin:.2em 0 .4em">${esc(d.intro)}</p>`:''}
+      ${table}
       ${sec('病史 / 表現', d.history)}
       ${sec('理學檢查', d.exam)}
       ${sec('X 光', d.xray)}
       ${d.imaging?`<div class="dsec"><h4>進階影像 (US / MRI)</h4><p>${esc(d.imaging)}</p></div>`:''}
       ${sec('處置', d.mgmt)}
+      ${imgs}
       ${modchips?`<div class="modchips" style="margin-top:6px">${modchips}</div>`:''}
     </div>`;
   }).join('');

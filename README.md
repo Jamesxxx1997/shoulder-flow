@@ -6,7 +6,7 @@
 - **問診流程**：四步驟診斷邏輯 + 問診面板，依作答即時建議鑑別、該做的 PE 模組與 X 光。
 - **PE 速查**：5 大模組（ROM/肩胛 → 夾擠 → 旋轉肌 → 不穩定 → 二頭肌/關節唇），每測試含操作、陽性判讀、截圖與 YouTube 教學影片。
 - **X光 view**：依用途分組（常規/關節炎、夾擠、不穩定）＋「依懷疑診斷快速選」對照表。
-- **疾病卡**：夾擠、旋轉肌撕裂、五十肩、脫位。
+- **疾病卡**（11 張）：夾擠、旋轉肌撕裂、五十肩、脫位、夾擠總覽（三型比較）、內夾擠、喙突下夾擠、AC joint、AHI、二頭肌 LHBT、盂肱關節炎。
 - **五十肩 vs 夾擠** 鑑別表 / **紅旗** 清單。
 
 資料來源：個人 Heptabase 肩部筆記（UpToDate / AAFP / Jacobson US 等）。
@@ -33,6 +33,6 @@ assets/            截圖 / X 光圖
 ## 免責
 教學 / 提醒用途，非診斷依據。臨床判斷以實際病人與指引為準。
 
-## 待辦 (v2)
-- 補其餘疾病卡：AC joint、internal/subcoracoid impingement、glenohumeral arthritis、biceps/LHBT、acromiohumeral interval。
+## 待辦
+- 部署到 GitHub Pages。
 - 可選：問診流程匯出摘要、列印版。

@@ -350,6 +350,150 @@ const DISEASES = [
     imaging:"X光陷阱：Hill-Sachs 有時看似骨刺 → 改用 descending beam (Garth) 直接看進凹洞；生理性凹陷可照健側對稱比對。",
     mgmt:["復位後固定、評估骨缺損；年輕高再發者考慮早期手術（Bankart 修補）。後向脫位警覺別漏診。"],
     modules:["m4"]
+  },
+  {
+    id:"impoverview", name:"夾擠症候群總覽", aka:"Impingement Syndromes — 三型比較",
+    intro:"夾擠依「夾在哪裡」分三型，誘發姿勢、痛點與受傷結構都不同。傳統講 impingement 多指 external。",
+    table:{
+      cols:["類型","夾擠位置","痛點","受影響結構","典型誘發姿勢"],
+      rows:[
+        ["External / Subacromial","肩峰 / CA arch 下方","外側肩 / 三角肌","棘上肌、SASD bursa","前屈、外展、內轉 (Hawkins)"],
+        ["Internal","後上關節盂與肱骨頭/大結節之間","後側肩","關節面側棘上/棘下肌、SLAP","外展 90° + 極度外轉"],
+        ["Subcoracoid","喙突與小結節之間","前側肩","肩胛下肌腱","屈曲 + 內收 + 內轉"]
+      ]
+    },
+    exam:["External → Neer / Hawkins / Empty Can","Internal → Internal Impingement Test、GIRD","Subcoracoid → Subcoracoid Impingement Test、喙突壓痛"],
+    modules:["m2"]
+  },
+  {
+    id:"internalimp", name:"內夾擠 (Internal Impingement)", aka:"Posterosuperior Internal Impingement",
+    intro:"極度外展+外轉時，旋轉肌袖「關節面側」夾在大結節與後上方關節盂之間（與肩峰下夾擠的「滑囊面」不同）。",
+    history:[
+      "好發過頭投擲運動員（棒球投手、網球員）。",
+      "投擲晚期準備期 (late cocking) 後側肩深處瀰漫痛、控球變差、需更長熱身。",
+      "機轉：Thrower's paradox → 後關節囊緊縮 (GIRD) → 旋轉中心後上偏移 → 關節面側 cuff 與後上關節唇被夾。"
+    ],
+    exam:[
+      "GIRD：外展 90° 內轉角度較健側少 >10°（測量必須固定肩胛骨，用拇指觸診 coracoid 監測）。",
+      "Internal Impingement Test（lay-back）→ 後上方深處痛。",
+      "可能連帶 PASTA（關節面側部分撕裂）、SLAP（peel-back）、前方微不穩定。"
+    ],
+    xray:["多無明顯異常；AP 偶見 Bennett lesion（後下關節盂牽扯性骨刺）"],
+    imaging:"MRI/MRA 黃金標準，最佳用 ABER（外展外轉）擺位掃描：可見後上關節唇撕裂、PASTA、大結節囊腫、後關節囊增厚。",
+    mgmt:[
+      "保守為首選：休息禁投 + 後關節囊伸展 (sleeper stretch 改善 GIRD) + 肩胛穩定/cuff 平衡。",
+      "手術（保守 ≥6 月失敗，且頂尖投手預後難測）：PASTA <50% 清創、>50% 修補；不穩定 SLAP 修補；必要時後關節囊放鬆（小心腋神經）。"
+    ],
+    imgs:[{src:"internal_imp2.png", cap:"GIRD 測量（外展 90°、固定肩胛骨測內轉）"}],
+    modules:["m2"]
+  },
+  {
+    id:"subcoracoid", name:"喙突下夾擠 (Subcoracoid Impingement)", aka:"Subcoracoid Impingement",
+    intro:"肩胛下肌腱在喙突與小結節之間被夾，造成前側肩痛、嚴重時肩胛下肌撕裂。",
+    history:[
+      "前側肩痛，於 flexion + adduction + internal rotation 加劇。",
+      "危險因子：喙突過長/過度外突、術後後關節囊緊縮；可與廣泛 RC 撕裂共存。",
+      "最大夾擠姿勢：手臂前抬 + 往中線靠 + 內轉，使小結節靠近喙突。"
+    ],
+    exam:[
+      "前方喙突處壓痛。",
+      "最痛位置約 flexion 120-130° + 內轉。",
+      "Subcoracoid Impingement Test：穩定肩胛 → flexion + 水平內收 → sweep across，誘發前側痛即陽性。"
+    ],
+    xray:["可見 coracohumeral distance 變窄"],
+    imaging:"CT 最適合量 coracohumeral interval（手臂交叉胸前重現夾擠）：<6mm 異常（正常內收約 8.7mm、屈曲約 6.7mm）。MRI 評估肩胛下肌訊號與小結節訊號。💉 局部類固醇注射可作診斷+治療：注射後症狀消失支持來源在此。",
+    mgmt:["第一線保守：休息、冰敷、活動調整、NSAIDs、局部類固醇注射、PT（以 stretching 減少夾擠壓力）。","手術（保守無效或已造成肩胛下肌撕裂）：coracoplasty ± subscapularis repair。"],
+    imgs:[{src:"subcoracoid.png", cap:"Subcoracoid Impingement Test"},{src:"subcoracoid_ct.png", cap:"CT 量 coracohumeral interval"}],
+    modules:["m2"]
+  },
+  {
+    id:"acjoint", name:"肩鎖關節 (AC Joint)", aka:"分離 / 退化 / 骨質溶解",
+    intro:"上方（肩頂）痛、cross-arm adduction 加劇。穩定靠 AC 韌帶（前後/水平）與 CC 韌帶（上下/垂直，Conoid 最重要）。專用視角 Zanca view。",
+    history:[
+      "分離：肩外側直接撞擊（跌倒肩著地），Rockwood 分級。",
+      "遠端鎖骨骨質溶解：舉重等過度使用或創傷後數月，火焰狀骨吸收。",
+      "AC 骨關節炎：成人 AC 痛最常見原因（小接觸面承受高應力）。"
+    ],
+    exam:["上方痛、cross-arm (horizontal) adduction 誘發；AC 關節壓痛。","O'Brien：痛固定在肩頂、兩姿勢都痛 → 偏 AC（非 SLAP）。"],
+    xray:[
+      "Zanca view（向頭側斜 10-15°、減半穿透）；負重 X 光現多不常規用。",
+      "判讀：AC 間隙 >7mm 或對側不對稱 >2-4mm；CC 距離 >13mm 或不對稱 >5mm；鎖骨遠端上移。",
+      "Rockwood：I 正常；II AC 變寬、CC 正常；III CC 變寬 25-100%/>13mm；IV 鎖骨後移（要 axillary view）；V CC 變寬 100-300%；VI 下移（罕見）。",
+      "🚨 陷阱：喙突骨折可把喙突連同鎖骨上移 → CC 距離反而『正常』，其實是骨折非韌帶斷。"
+    ],
+    imaging:"Geyser sign：合併巨大 RC 撕裂時關節液上灌形成 AC 囊腫。",
+    mgmt:["保守（Type I-III、早期 OA/骨質溶解）：活動調整、NSAIDs、類固醇注射。","Mumford（遠端鎖骨切除）：頑固 OA 或骨質溶解。"],
+    imgs:[{src:"ac_anatomy.png", cap:"AC 與 CC 韌帶解剖"}],
+    modules:["m5"]
+  },
+  {
+    id:"ahi", name:"肩峰肱骨間距 (AHI)", aka:"Acromiohumeral Interval — 影像參考",
+    intro:"在 True AP 量，從肩峰下緣皮質骨到肱骨頭，正常約 7-14mm。",
+    history:[],
+    exam:[],
+    xray:[
+      "正常 7-14mm。",
+      "減少 → 慢性旋轉肌袖撕裂或夾擠（<7mm 暗示 RC 病變、肱骨頭上移）。",
+      "增加 → 肩關節脫位、下方半脫位（關節積液造成 inferior subluxation）。"
+    ],
+    imgs:[{src:"ahi_measure.png", cap:"AHI 測量"},{src:"ahi_reduced.png", cap:"減少：慢性 RC 撕裂/夾擠"},{src:"ahi_increased.png", cap:"增加：積液致下方半脫位"}]
+  },
+  {
+    id:"biceps", name:"二頭肌長頭肌腱病變", aka:"Long Head of Biceps Tendinopathy (LHBT)",
+    intro:"前側肩痛、可沿二頭肌腹向下放射。常非獨立發生，多由夾擠/RC 病變/肩胛失穩引起。",
+    history:[
+      "前側肩痛，可向下放射；提重物、拉扯、過頭活動加劇。",
+      "可有疼痛弧、喀喀聲、夜間痛；肌腱不穩定時有卡住/彈響 (snapping)。",
+      "演進：急性肌腱炎 → 慢性腱鞘炎 → 退化性病變；可在溝內卡住或內側半脫位。"
+    ],
+    exam:[
+      "結節間溝壓痛（手肘貼軀幹屈 90°、肩外轉 30° 最易摸到）。",
+      "Speed's Test、O'Brien（與 SLAP 牽連）。"
+    ],
+    xray:[],
+    imaging:"US 為首選（可動態測半脫位）：低回音增厚；腱鞘積液短軸『靶心徵象 (bullseye)』。MRI/MRA 保留給保守無效、疑合併 SLAP/RC 撕裂或術前評估。",
+    mgmt:[
+      "保守：短期 NSAIDs 5-7 天、避免誘發動作；PT 著重整體肩部生物力學（RC + 肩胛穩定）。",
+      "腱鞘內類固醇注射（保守 >6 週無效）：1ml triamcinolone 40mg + 1ml lidocaine 1%；⚠️ 注射後 72 小時內避免劇烈活動，防肌腱斷裂。",
+      "手術：Tenotomy 或 Tenodesis（術後滿意度相當）。"
+    ],
+    imgs:[
+      {src:"biceps_us_normal.png", cap:"正常 US"},
+      {src:"biceps_us_sublux.png", cap:"內側半脫位"},
+      {src:"biceps_us_empty.png", cap:"Empty groove sign"}
+    ],
+    modules:["m5"]
+  },
+  {
+    id:"gharthritis", name:"盂肱關節炎", aka:"Glenohumeral Arthritis",
+    intro:"盂肱關節軟骨退化。>60 歲、女多於男；初次前脫位者 25 年後高達 56% 發展為關節炎。",
+    history:[
+      "活動時痛、休息不痛、常影響睡眠。",
+      "ROM 喪失以『外轉受限』最明顯（前關節囊攣縮）；活動有 crepitus / catching。",
+      "病因：原發 OA（後向半脫位、後關節盂磨損）；次發 = 創傷後 / 反覆脫位 / RA（中央磨損）/ CPPD / AVN / 軟骨溶解。"
+    ],
+    exam:["主被動 ROM 受限、外轉最明顯；crepitus。原發 OA 約 5-10% 合併 RC 撕裂，術前須排除。"],
+    xray:[
+      "True AP (Grashey, 外轉)：最準評估關節腔間隙；AP 內轉看囊腫/塌陷；Axillary 看狹窄型態與前後半脫位；Outlet Y 看肩峰型態。",
+      "原發 OA：關節腔狹窄 + 軟骨下硬化/囊腫、肱骨頭下緣『山羊鬍骨刺 (goat's beard)』、後方關節盂磨損 + 後向半脫位。Axillary 上 OA 多為不對稱『後上方』狹窄。",
+      "RA：關節變窄 + 邊緣侵蝕 + osteopenia、幾乎沒骨刺（與 OA 不同）、中央磨損。",
+      "AVN：早期可正常 → 中期新月徵象 (crescent sign) → 晚期關節面塌陷。",
+      "分級：Kellgren-Lawrence、Samilson-Prieto（骨刺 <3 / 3-7 / >7mm）。"
+    ],
+    mgmt:[
+      "第一線非手術：NSAIDs + PT（關節囊伸展）；第二線關節內注射（類固醇 / 玻尿酸證據有限）。",
+      "TSA：須 RC 完好，適原發 OA；10 年存活率 92-95%。",
+      "RSA：不可修補的巨大 RC 撕裂 / 旋轉肌關節病變；併發症較 TSA 高（scapular notching）。",
+      "Hemiarthroplasty（較年輕/骨本不足/單純 AVN，近期較不推薦）；關節鏡清創（輕中度、游離體，過渡性）。"
+    ],
+    imgs:[
+      {src:"gha_oa.png", cap:"原發 OA"},
+      {src:"gha_goatsbeard.png", cap:"山羊鬍骨刺"},
+      {src:"gha_ra.png", cap:"RA（少骨刺、osteopenia）"},
+      {src:"gha_avn.png", cap:"AVN"},
+      {src:"gha_axillary.png", cap:"Axillary view"}
+    ],
+    modules:["m1"]
   }
 ];
 
