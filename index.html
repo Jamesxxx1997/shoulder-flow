@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shoulder Flow — 肩痛問診 / 理學檢查 / X光流程</title>
+<meta name="description" content="互動式肩痛臨床流程：問診提醒、理學檢查（截圖+影片）、X光視角、approach 與疾病卡。">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand" data-nav="flow">🩺 Shoulder Flow <span>肩痛流程</span></div>
+  <nav class="tabs" id="tabs">
+    <button data-nav="flow" class="active">問診流程</button>
+    <button data-nav="pe">PE 速查</button>
+    <button data-nav="xray">X光 view</button>
+    <button data-nav="diseases">疾病卡</button>
+    <button data-nav="compare">五十肩vs夾擠</button>
+    <button data-nav="redflags" class="rf">紅旗 ⚠️</button>
+  </nav>
+  <button class="menu-btn" id="menuBtn" aria-label="menu">☰</button>
+</header>
+
+<main id="app"><!-- views injected by app.js --></main>
+
+<footer class="foot">
+  教學 / 提醒用途，非診斷依據。臨床判斷請以實際病人與指引為準。
+  資料來源：個人 Heptabase 肩部筆記（UpToDate / AAFP / Jacobson US 等）。
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
