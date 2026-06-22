@@ -166,7 +166,7 @@ function wireYT(){
 }
 
 /* ===========================================================
-   3) X光 view
+   3) X光（① 視角 View ＋ ② 測量 Measurement）
    =========================================================== */
 function renderXray(){
   const groups = XRAY_GROUPS.map(g=>`
@@ -187,9 +187,36 @@ function renderXray(){
       <table class="suspboard"><tbody>
       ${XRAY_BY_SUSPICION.map(r=>`<tr><td>${esc(r.dx)}</td><td>${esc(r.views)}</td></tr>`).join('')}
       </tbody></table></div>`;
-  return `<h1 class="vtitle">X光 view</h1>
-    <p class="vsub">不同視角對應不同病灶。先看下方「依懷疑診斷快速選」，再對照各視角細節。</p>
-    ${susp}${groups}`;
+
+  const measures = XRAY_MEASUREMENTS.map(m=>{
+    const rows = m.rows.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join('');
+    const imgs = (m.imgs&&m.imgs.length) ? `<div class="imgs">${
+      m.imgs.map(im=>`<figure><img src="assets/${im.src}" alt="${esc(im.cap||m.name)}" loading="lazy">${im.cap?`<figcaption>${esc(im.cap)}</figcaption>`:''}</figure>`).join('')
+    }</div>` : '';
+    return `<div class="panel xmeasure" id="m-${m.id}">
+      <h2>${esc(m.name)} <span class="aka">${esc(m.aka)}</span></h2>
+      <div class="mmeta">
+        <span class="mbadge">📷 ${esc(m.view)}</span>
+        <span class="mbadge norm">正常 ${esc(m.normal)}</span>
+      </div>
+      <p class="shot">${esc(m.how)}</p>
+      <table class="ctable mtable"><tbody>${rows}</tbody></table>
+      ${imgs}
+    </div>`;
+  }).join('');
+
+  return `<h1 class="vtitle">X光</h1>
+    <p class="vsub">分兩部分，點下方按鈕直接跳到該段：</p>
+    <div class="modchips" style="margin-bottom:18px">
+      <button class="modchip" data-xjump="xviews">① 視角 — 選對 view 才看得到病灶</button>
+      <button class="modchip" data-xjump="measurement">② 測量 — 影像上的數值與判讀門檻</button>
+    </div>
+    <h2 class="xsection" id="xviews">① 視角 View</h2>
+    <p class="vsub">不同視角對應不同病灶。先看「依懷疑診斷快速選」，再對照各視角細節。</p>
+    ${susp}${groups}
+    <h2 class="xsection" id="measurement">② 測量 Measurement</h2>
+    <p class="vsub">肩部 X 光 / CT 上常用的測量值、正常範圍與異常意義。</p>
+    ${measures}`;
 }
 
 /* ===========================================================
@@ -222,7 +249,7 @@ function renderDiseases(){
     </div>`;
   }).join('');
   return `<h1 class="vtitle">疾病卡</h1>
-    <p class="vsub">四種最常見肩痛病灶的病史、理學檢查、X光與處置重點。</p>
+    <p class="vsub">常見肩痛病灶的病史、理學檢查、X光與處置重點。（影像測量值已移至 X光 → 測量）</p>
     <div class="jumpnav">${jump}</div>${cards}`;
 }
 
@@ -252,6 +279,7 @@ function renderRedFlags(){
 app.addEventListener('click', e=>{
   const d=e.target.closest('[data-d]'); if(d){ e.preventDefault(); document.getElementById('d-'+d.dataset.d)?.scrollIntoView({behavior:'smooth'}); }
   const pe=e.target.closest('[data-pe]'); if(pe){ nav('pe', pe.dataset.pe); }
+  const xj=e.target.closest('[data-xjump]'); if(xj){ e.preventDefault(); document.getElementById(xj.dataset.xjump)?.scrollIntoView({behavior:'smooth', block:'start'}); }
 });
 
 /* ---------- lightbox ---------- */

@@ -108,6 +108,17 @@ h1.vtitle{font-size:1.45rem; margin:.2em 0 .1em}
 .suspboard td{border:1px solid var(--line); padding:9px 11px; font-size:.9rem; vertical-align:top}
 .suspboard td:first-child{font-weight:700; color:var(--accent); white-space:nowrap; width:160px}
 
+/* xray section dividers + measurements */
+.xsection{font-size:1.2rem; margin:28px 0 4px; padding-top:14px; border-top:1px solid var(--line); scroll-margin-top:80px}
+.xmeasure{scroll-margin-top:80px}
+.xmeasure .aka{color:var(--mut); font-size:.85rem; font-weight:500}
+.xmeasure .shot{color:var(--mut); font-size:.9rem; margin:0 0 8px}
+.mmeta{display:flex; gap:8px; flex-wrap:wrap; margin:2px 0 8px}
+.mbadge{display:inline-block; background:var(--chip); color:var(--mut); font-size:.8rem; padding:3px 10px; border-radius:999px}
+.mbadge.norm{background:#15301f; color:var(--good); border:1px solid #2c6b48}
+.mtable{margin-top:6px}
+.mtable td:first-child{font-weight:700; color:var(--accent); width:38%}
+
 /* disease cards */
 .dcard{scroll-margin-top:80px}
 .dcard .aka{color:var(--mut); font-size:.85rem; font-weight:500}

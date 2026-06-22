@@ -96,8 +96,8 @@ const RULES = [
     modules:["m1","m2","m3"] },
   // 夜間痛
   { test: s => s.nightpain==="yes", kind:"warn",
-    msg: () => "夜間痛 / 無法側睡患側 → 暗示滑囊嚴重發炎或已有肌腱撕裂（也是五十肩疼痛期特徵）。",
-    modules:["m3"] }
+    msg: () => "夜間痛 / 無法側睡患側 → 暗示滑囊嚴重發炎或已有肌腱撕裂（也是五十肩疼痛期特徵）。先用 ROM 區分五十肩。",
+    modules:["m1","m3"] }
 ];
 
 /* ---------- PE 模組（依檢查順序） ---------- */
@@ -168,7 +168,7 @@ const PE_MODULES = [
         pos:"無法維持、手往內回彈 (Lag > 5°) → 棘下肌全層撕裂特異度高 (98%)。",
         acc:"Sens 46-98% / Spec 72-98%（Castoldi 2009：56%/98%）。特異度高，陽性很支持全層撕裂。",
         img:"erlag_neg.png", img2:"erlag_pos.png", imgCap:"左：陰性（不回彈）　右：陽性（回彈）", yt:"JPsLBYjldGI" },
-      { name:"Hornblower's Sign (吹角徵象)", target:"小圓肌 (Teres minor)",
+      { name:"Hornblower's Sign (吹角徵象)", target:"小圓肌 (Teres minor)；也可反映棘下肌 insufficiency",
         how:"外展 90° 抗阻外轉；或請病患手摸嘴巴。",
         pos:"無法外轉、手摸嘴巴須把手肘高高抬起代償（像吹號角）→ 小圓肌脂肪退化。",
         acc:"Walch 1989：Sens 100% / Spec 93%（小圓肌不可修復脂肪退化）。",
@@ -203,8 +203,8 @@ const PE_MODULES = [
     ]
   },
   {
-    id:"m5", title:"模組五：二頭肌長頭與關節唇",
-    intro:"痛在前側深處或有喀啦聲 → 二頭肌長頭肌腱源頭連著上關節唇（SLAP），兩者理學檢查常互相牽連。",
+    id:"m5", title:"模組五：二頭肌長頭、關節唇與 AC joint",
+    intro:"痛在前側深處或有喀啦聲 → 二頭肌長頭肌腱源頭連著上關節唇（SLAP），兩者理學檢查常互相牽連；上方（肩頂）痛則查 AC joint。",
     tests:[
       { name:"Speed's Test", target:"二頭肌病變 (Biceps tendinopathy)",
         how:"手臂完全伸直且旋後（掌心朝上），抗阻力將手臂前舉 (Flexion)。",
@@ -213,7 +213,11 @@ const PE_MODULES = [
       { name:"O'Brien's Test (主動壓迫)", target:"SLAP vs. AC joint",
         how:"手臂前舉 90° + 內收 10°。①大拇指朝下抗阻上抬 → ②掌心朝上再抗阻上抬。",
         pos:"SLAP：深處痛/喀啦聲在①（thumb down）出現、在②（palm up）消失或大幅減輕。AC joint：痛固定在肩頂、兩個姿勢都痛，②時稍減。",
-        img:"obrien.png", yt:"qkDvVBi0gg8" }
+        img:"obrien.png", yt:"qkDvVBi0gg8" },
+      { name:"Cross-body Adduction Test (跨胸內收)", target:"AC joint",
+        how:"手臂前舉 90°，醫師將手臂被動跨胸水平內收 (horizontal adduction)。",
+        pos:"肩頂 (AC joint) 處疼痛加劇 → AC joint 病變（分離 / 退化）。",
+        img:"crossbody.png", yt:"DKLvt816x6o" }
     ]
   }
 ];
@@ -270,6 +274,59 @@ const XRAY_BY_SUSPICION = [
   { dx:"AC joint", views:"Zanca View" },
   { dx:"關節炎", views:"True AP (Grashey)：評估關節間隙狹窄" },
   { dx:"後向脫位（易漏診）", views:"Axillary lateral 🌟 必照；AP 看 Lightbulb sign / Trough sign" }
+];
+
+/* ---------- X 光測量 (Measurement) ---------- */
+const XRAY_MEASUREMENTS = [
+  {
+    id:"ahi", name:"肩峰肱骨間距 (AHI)", aka:"Acromiohumeral Interval",
+    view:"True AP (Grashey)",
+    how:"從肩峰下緣皮質骨量到肱骨頭上緣的垂直距離。",
+    normal:"7–14 mm",
+    rows:[
+      ["↓ 減少（<7mm）","慢性旋轉肌袖撕裂 / 夾擠 → 肱骨頭上移（巨大 RC 撕裂的指標）"],
+      ["↑ 增加","肩關節脫位、下方半脫位（關節積液造成 inferior subluxation）"]
+    ],
+    imgs:[
+      {src:"ahi_measure.png", cap:"AHI 測量"},
+      {src:"ahi_reduced.png", cap:"減少：慢性 RC 撕裂 / 夾擠"},
+      {src:"ahi_increased.png", cap:"增加：積液致下方半脫位"}
+    ]
+  },
+  {
+    id:"chi", name:"喙肱間距 (CHI)", aka:"Coracohumeral Interval / Distance",
+    view:"CT（手臂交叉胸前重現夾擠）/ MRI",
+    how:"喙突尖到小結節（肱骨）的最短距離。",
+    normal:"內收約 8.7 mm、屈曲約 6.7 mm",
+    rows:[
+      ["< 6 mm","喙突下夾擠 (subcoracoid impingement)，嚴重時致肩胛下肌撕裂"]
+    ],
+    imgs:[{src:"subcoracoid_ct.png", cap:"CT 量喙肱間距"}]
+  },
+  {
+    id:"accc", name:"AC 間隙 / CC 距離", aka:"Acromioclavicular & Coracoclavicular distance",
+    view:"Zanca / AP（鎖骨後移時加 axillary）",
+    how:"AC 間隙＝肩峰與遠端鎖骨之間；CC 距離＝喙突上緣到鎖骨下緣。兩者都應與健側對照。",
+    normal:"AC ≤ 7 mm；CC ≤ 13 mm",
+    rows:[
+      ["AC > 7mm 或不對稱 > 2–4mm","AC joint separation"],
+      ["CC > 13mm 或不對稱 > 5mm","CC 韌帶斷裂"],
+      ["Rockwood III","CC 變寬 25–100% / >13mm"],
+      ["Rockwood V","CC 變寬 100–300%"],
+      ["🚨 陷阱","喙突骨折可使 CC 距離看似『正常』，實為骨折非韌帶斷"]
+    ]
+  },
+  {
+    id:"samilson", name:"盂肱關節炎骨刺分級", aka:"Samilson–Prieto（肱骨下緣骨刺）",
+    view:"True AP (Grashey)",
+    how:"量肱骨頭下緣骨刺（goat's beard）的高度做關節炎嚴重度分級。",
+    normal:"—",
+    rows:[
+      ["輕度","< 3 mm"],
+      ["中度","3 – 7 mm"],
+      ["重度","> 7 mm"]
+    ]
+  }
 ];
 
 /* ---------- 疾病卡 ---------- */
@@ -348,7 +405,7 @@ const DISEASES = [
       "後向徵象：Trough sign（雙重輪廓）、Lightbulb sign（內轉鎖死似電燈泡）、Reverse Hill-Sachs / Reverse Bankart；Axillary lateral 必照"
     ],
     imaging:"X光陷阱：Hill-Sachs 有時看似骨刺 → 改用 descending beam (Garth) 直接看進凹洞；生理性凹陷可照健側對稱比對。",
-    mgmt:["復位後固定、評估骨缺損；年輕高再發者考慮早期手術（Bankart 修補）。後向脫位警覺別漏診。"],
+    mgmt:["復位後評估 Hill-Sachs / Bankart 骨性缺損；年輕高再發者考慮早期手術介入。後向脫位警覺別漏診。"],
     modules:["m4"]
   },
   {
@@ -425,18 +482,6 @@ const DISEASES = [
     mgmt:["保守（Type I-III、早期 OA/骨質溶解）：活動調整、NSAIDs、類固醇注射。","Mumford（遠端鎖骨切除）：頑固 OA 或骨質溶解。"],
     imgs:[{src:"ac_anatomy.png", cap:"AC 與 CC 韌帶解剖"}],
     modules:["m5"]
-  },
-  {
-    id:"ahi", name:"肩峰肱骨間距 (AHI)", aka:"Acromiohumeral Interval — 影像參考",
-    intro:"在 True AP 量，從肩峰下緣皮質骨到肱骨頭，正常約 7-14mm。",
-    history:[],
-    exam:[],
-    xray:[
-      "正常 7-14mm。",
-      "減少 → 慢性旋轉肌袖撕裂或夾擠（<7mm 暗示 RC 病變、肱骨頭上移）。",
-      "增加 → 肩關節脫位、下方半脫位（關節積液造成 inferior subluxation）。"
-    ],
-    imgs:[{src:"ahi_measure.png", cap:"AHI 測量"},{src:"ahi_reduced.png", cap:"減少：慢性 RC 撕裂/夾擠"},{src:"ahi_increased.png", cap:"增加：積液致下方半脫位"}]
   },
   {
     id:"biceps", name:"二頭肌長頭肌腱病變", aka:"Long Head of Biceps Tendinopathy (LHBT)",
